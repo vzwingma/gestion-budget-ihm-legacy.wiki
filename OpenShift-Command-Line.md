@@ -13,4 +13,5 @@ Depuis une plateforme docker,
 - à l'intérieur de cette image vous pouvez vous connecter à votre espace via la commande : 
 
      `root@62bdf97e2838:/# oc login https://api.starter-us-east-1.openshift.com --token=xxxx-xxxx-xxxx-xxxx` 
+     
      `root@62bdf97e2838:/# oc status` 
