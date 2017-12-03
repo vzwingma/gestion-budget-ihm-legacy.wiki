@@ -32,7 +32,7 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
         -
           addresses:
             -
-              IP: "xxxxxx.mlab.com" 
+              ip: "54.73.41.8x" << Adresse IP de xxxxxx.mlab.com
           ports:
             -
               port: <port de la BDD Mongo>
