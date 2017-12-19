@@ -53,3 +53,7 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
               port: <port de la BDD Mongo>
               name: "mongodb"
 
+## Ouvrir vers l'extérieur
+
+Ajouter une route : 
+
