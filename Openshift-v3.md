@@ -10,6 +10,13 @@ L'infrastructure est présenté de la manière suivante :
 
 - Serveur Tomcat en docker construite à partir d'une image DockerHub
 
+# Déploiement de l'application
+
+Dans Browse Catalog / deploy Image
+
+     Image Name : [vzwingmann/gestion_budget](https://hub.docker.com/r/vzwingmann/gestion_budget/)
+
+
 # Paramétrage de l'application
 
 ## Connexion à la BDD
