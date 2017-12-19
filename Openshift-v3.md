@@ -1,8 +1,16 @@
-Cette page présente les étapes permettant de créer l'application sous la plateforme OpenShift v3
+Cette page présente les étapes permettant de créer l'application sous la plateforme [Openshift v3](https://manage.openshift.com/)
 
-## Paramétrage de l'application
+## Schéma
 
-Se créer un compte sur [Openshift v3](https://manage.openshift.com/) et créer une application
+L'infrastructure est présenté de la manière suivante : 
+
+- Base de données Mongo dans MLab
+
+--> Service 
+
+- Serveur Tomcat en docker construite à partir d'une image DockerHub
+
+# Paramétrage de l'application
 
 ## Connexion à la BDD
 
