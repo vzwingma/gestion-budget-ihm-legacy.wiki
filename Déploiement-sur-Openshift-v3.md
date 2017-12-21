@@ -10,14 +10,7 @@ L'infrastructure est présenté de la manière suivante :
 
 - Serveur Tomcat en docker construite à partir d'une image DockerHub
 
-# Déploiement de l'application
-
-Dans Browse Catalog / deploy Image
-
-     Image Name : [vzwingmann/gestion_budget](https://hub.docker.com/r/vzwingmann/gestion_budget/)
-
-
-# Paramétrage de l'application
+# Paramétrage des services externes
 
 ## Connexion à la BDD
 
@@ -52,6 +45,14 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
             -
               port: <port de la BDD Mongo>
               name: "mongodb"
+
+
+# Déploiement de l'application
+
+Dans Browse Catalog / deploy Image
+
+     Image Name : [vzwingmann/gestion_budget:tag](https://hub.docker.com/r/vzwingmann/gestion_budget/)
+
 
 ## Ouvrir vers l'extérieur
 
