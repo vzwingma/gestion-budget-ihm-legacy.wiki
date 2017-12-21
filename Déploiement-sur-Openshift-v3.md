@@ -50,7 +50,7 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
 
 ### Résultat
 
-
+![external Service](https://github.com/vzwingma/gestion-budget/wiki/img/externalService.PNG)
 
 # Déploiement de l'application
 
