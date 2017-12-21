@@ -12,7 +12,7 @@ L'infrastructure est présenté de la manière suivante :
 
 # Paramétrage des services externes
 
-Il s'agit de créer un service dans Openshift qui servira de passerelle pour que le serveur Tomcat puisse utiliser les services externes
+Il s'agit de créer un [service](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur Tomcat puisse utiliser les services externes
 
 ## Connexion à la BDD
 
