@@ -34,19 +34,16 @@ Créer un nouveau service du type "Service" qui pointe vers le port de la BDD
 
 puis ajouter un service de type "Endpoint" pour accéder à la BDD
 
-      kind: "Endpoints"
-      apiVersion: "v1"
-      metadata:
-        name: "rec-external-mongodb-service" 
-      subsets: 
-        -
-          addresses:
-            -
-              ip: "54.73.41.8x" << Adresse IP de xxxxxx.mlab.com
-          ports:
-            -
-              port: <port de la BDD Mongo>
-              name: "mongodb"
+     kind: "Endpoints"
+     apiVersion: "v1"
+     metadata:
+       name: "external-mongodb-rec-service"
+     subsets: 
+     - addresses:
+       - ip: "54.73.41.8x" << Adresse IP de xxxxxx.mlab.com
+       ports:
+       - name: "mongodb"
+         port: <port de la BDD Mongo>
 
 ### Résultat
 
