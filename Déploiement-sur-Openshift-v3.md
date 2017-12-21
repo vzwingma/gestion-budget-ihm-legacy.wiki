@@ -12,6 +12,8 @@ L'infrastructure est présenté de la manière suivante :
 
 # Paramétrage des services externes
 
+Il s'agit de créer un service dans Openshift qui servira de passerelle pour que le serveur Tomcat puisse utiliser les services externes
+
 ## Connexion à la BDD
 
 Créer un nouveau service du type "Service" qui pointe vers le port de la BDD
@@ -45,6 +47,9 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
             -
               port: <port de la BDD Mongo>
               name: "mongodb"
+
+### Résultat
+
 
 
 # Déploiement de l'application
