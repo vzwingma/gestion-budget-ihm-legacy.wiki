@@ -72,11 +72,11 @@ Avec les paramètres suivants :
      - name : Nom de l'application
 
      - environnement variables : 
-            * mongodb.config.db.name : nom de la BDD
-            * mongodb.config.db.host : rec-external-mongodb-service.budget-rec.svc
-            * mongodb.config.db.port : 13936
-            * mongodb.config.db.username : login de la BDD
-            * mongodb.config.db.password : mot de passe de la BDD
+            * MONGODB_CONFIG_DB = nom de la BDD
+            * MONGODB_CONFIG_HOST = rec-external-mongodb-service.budget-rec.svc
+            * MONGODB_CONFIG_PORT = 13936
+            * MONGODB_CONFIG_USERNAME = login de la BDD
+            * MONGODB_CONFIG_PWD = mot de passe de la BDD
 
      - labels : 
             * env : rec
