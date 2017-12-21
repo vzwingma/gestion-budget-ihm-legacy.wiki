@@ -61,10 +61,26 @@ Le service est créé avec :
 
 # Déploiement de l'application
 
+## Instanciation du conteneur 
+
 Dans Browse Catalog / deploy Image
 
      Image Name : [vzwingmann/gestion_budget:tag](https://hub.docker.com/r/vzwingmann/gestion_budget/)
 
+Avec les paramètres suivants : 
+
+     - name : Nom de l'application
+
+     - environnement variables : 
+            * mongodb.config.db.name : nom de la BDD
+            * mongodb.config.db.host : rec-external-mongodb-service.budget-rec.svc
+            * mongodb.config.db.port : 13936
+            * mongodb.config.db.username : login de la BDD
+            * mongodb.config.db.password : mot de passe de la BDD
+
+     - labels : 
+            * env : rec
+            * app : gestion-budget
 
 ## Ouvrir vers l'extérieur
 
