@@ -50,7 +50,14 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
 
 ### Résultat
 
+Le résultat est le suivant : 
+
 ![external Service](https://github.com/vzwingma/gestion-budget/wiki/img/externalService.PNG)
+
+Le service est créé avec : 
+
+- le host interne : rec-external-mongodb-service.budget-rec.svc
+- le port interne : 13936
 
 # Déploiement de l'application
 
