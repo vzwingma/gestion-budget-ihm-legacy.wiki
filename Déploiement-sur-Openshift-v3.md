@@ -86,3 +86,11 @@ Avec les paramètres suivants :
 
 Ajouter une route : 
 
+     - hostname : <laisser vide>
+     - Path : /
+     - Service : <sélectionner le service rec>
+     - Target port : 8080 -> 8080
+     - Security : 
+         - Secure route : oui
+         - TLS Termination : Edge
+         - Insecure Trafic : Redirect
