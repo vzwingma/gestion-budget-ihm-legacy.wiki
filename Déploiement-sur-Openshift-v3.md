@@ -56,7 +56,7 @@ Le résultat est le suivant :
 
 Le service est créé avec : 
 
-- le host interne : rec-external-mongodb-service.budget-rec.svc
+- le host interne : 172.30.34.xxx
 - le port interne : 13936
 
 # Déploiement de l'application
