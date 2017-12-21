@@ -73,7 +73,7 @@ Avec les paramètres suivants :
 
      - environnement variables : 
             * MONGODB_CONFIG_DB = nom de la BDD
-            * MONGODB_CONFIG_HOST = rec-external-mongodb-service.budget-rec.svc
+            * MONGODB_CONFIG_HOST = 172.30.34.xxx
             * MONGODB_CONFIG_PORT = 13936
             * MONGODB_CONFIG_USERNAME = login de la BDD
             * MONGODB_CONFIG_PWD = mot de passe de la BDD
