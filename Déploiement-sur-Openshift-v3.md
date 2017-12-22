@@ -75,6 +75,13 @@ Avec les paramètres suivants :
             * env : rec
             * app : gestion-budget
 
+## Configuration des ressources
+
+Dans "deployment / edit ressources limit"
+
+     - core : 1 CPU
+     - RAM : 1 Gib
+
 ## Accès depuis l'extérieur
 
 Ajouter une route : 
