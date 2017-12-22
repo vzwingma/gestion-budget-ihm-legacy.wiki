@@ -79,8 +79,12 @@ Avec les paramètres suivants :
 
 Dans "deployment / edit ressources limit"
 
-     - core : 1 CPU
-     - RAM : 1 Gib
+     - core : 
+          * Request : 1 CPU
+          * Limit   : 1 CPU
+     - RAM : 
+          * Request : 1 Gib
+          * Limit   : 1 Gib
 
 ## Accès depuis l'extérieur
 
