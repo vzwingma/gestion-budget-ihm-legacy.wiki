@@ -79,7 +79,7 @@ Avec les paramètres suivants :
             * env : rec
             * app : gestion-budget
 
-## Ouvrir vers l'extérieur
+## Accès depuis l'extérieur
 
 Ajouter une route : 
 
