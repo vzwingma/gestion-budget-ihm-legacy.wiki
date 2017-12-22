@@ -17,7 +17,7 @@ Dans `Applications \ Routes`, créer un nouveau service du type "Service" qui po
       kind: "Service"
       apiVersion: "v1"
       metadata:
-        name: "rec-external-mongodb-service"
+        name: "external-mongodb-service"
       spec:
         ports:
           -
@@ -33,7 +33,7 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
      kind: "Endpoints"
      apiVersion: "v1"
      metadata:
-       name: "external-mongodb-rec-service"
+       name: "external-mongodb-service"
      subsets: 
      - addresses:
        - ip: "54.73.41.8x" << Adresse IP de xxxxxx.mlab.com
