@@ -4,11 +4,7 @@ Cette page présente les étapes permettant de créer l'application sous la plat
 
 L'infrastructure est présenté de la manière suivante : 
 
-- Base de données Mongo dans MLab
-
---> Service 
-
-- Serveur Tomcat en docker construite à partir d'une image DockerHub
+![](https://raw.githubusercontent.com/wiki/vzwingma/gestion-budget/img/deploiement.png)
 
 # Paramétrage des services externes
 
