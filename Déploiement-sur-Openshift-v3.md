@@ -12,7 +12,7 @@ Il s'agit de créer un [service](https://docs.openshift.com/enterprise/3.0/dev_g
 
 ## Connexion à la BDD
 
-Créer un nouveau service du type "Service" qui pointe vers le port de la BDD
+Dans `Applications \ Routes`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD
 
       kind: "Service"
       apiVersion: "v1"
@@ -56,7 +56,7 @@ Le service est créé avec :
 
 ## Instanciation du conteneur 
 
-Dans Browse Catalog / deploy Image
+Dans `Browse Catalog / Deploy Image`
 
      Image Name : [vzwingmann/gestion_budget:tag](https://hub.docker.com/r/vzwingmann/gestion_budget/)
 
@@ -77,7 +77,7 @@ Avec les paramètres suivants :
 
 ## Configuration des ressources
 
-Dans "deployment / edit ressources limit"
+Dans `Application / Deployments / edit ressources limit`
 
      - core : 
           * Request : 1 CPU
@@ -88,7 +88,7 @@ Dans "deployment / edit ressources limit"
 
 ## Accès depuis l'extérieur
 
-Ajouter une route : 
+Dans `Application \ Routes` , ajouter une route : 
 
      - hostname : <laisser vide>
      - Path : /
