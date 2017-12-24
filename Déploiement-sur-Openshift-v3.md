@@ -6,13 +6,13 @@ L'infrastructure est présenté de la manière suivante :
 
 ![](https://raw.githubusercontent.com/wiki/vzwingma/gestion-budget/img/deploiement.png)
 
-# Paramétrage des services externes
+# Paramétrage du service vers les ressources externes
 
-Il s'agit de créer un [service](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur Tomcat puisse utiliser les services externes
+Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur d'application puisse utiliser la base de données, hébergée sur Mlab
 
 ## Connexion à la BDD
 
-Dans `Applications \ Routes`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD
+Dans `Applications \ Routes`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD MLab
 
       kind: "Service"
       apiVersion: "v1"
@@ -98,3 +98,26 @@ Dans `Application \ Routes` , ajouter une route :
          - Secure route : oui
          - TLS Termination : Edge
          - Insecure Trafic : Redirect
+
+
+## Configuration du déploiement automatique
+
+Il est possible de redéployer un nouveau conteneur, dès que l'image de base change. Pour cela, dans `Build / Images / Image Stream / <nom du stream>`, cliquer sur `edit YAML` dans le menu à droite : 
+
+Dans le bloc `spec / tags / importPolicy `, ajouter `scheduled: true` 
+
+     spec:
+       lookupPolicy:
+         local: false
+       tags:
+         - annotations:
+             openshift.io/generated-by: OpenShiftWebConsole
+             openshift.io/imported-from: '<nom de l'image sur Openshift>'
+           from:
+             kind: DockerImage
+             name: '<nom de l'image sur DockerHub>'
+           generation: 4
+           importPolicy:
+             scheduled: true
+           name: <nom du tag>
+
