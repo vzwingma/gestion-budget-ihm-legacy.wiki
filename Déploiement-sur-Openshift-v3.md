@@ -50,7 +50,7 @@ Le résultat est le suivant :
 Le service est créé avec : 
 
 - le host interne : 172.30.34.xxx
-- le port interne : 13936
+- le port interne : <port de la BDD Mongo>
 
 # Déploiement de l'application
 
@@ -65,11 +65,11 @@ Avec les paramètres suivants :
      - name : Nom de l'application
 
      - environnement variables : 
-            * MONGODB_CONFIG_DB = nom de la BDD
-            * MONGODB_CONFIG_HOST = 172.30.34.xxx
-            * MONGODB_CONFIG_PORT = 13936
-            * MONGODB_CONFIG_USERNAME = login de la BDD
-            * MONGODB_CONFIG_PWD = mot de passe de la BDD
+            * MONGODB_CONFIG_DB = <nom de la BDD>
+            * MONGODB_CONFIG_HOST = 172.30.34.xxx << IP du cluster défini dans le service external-mongodb-service
+            * MONGODB_CONFIG_PORT = <port de la BDD Mongo>
+            * MONGODB_CONFIG_USERNAME = <login de la BDD>
+            * MONGODB_CONFIG_PWD = <mot de passe de la BDD>
 
      - labels : 
             * env : rec
