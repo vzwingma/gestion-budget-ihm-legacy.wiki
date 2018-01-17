@@ -1,3 +1,7 @@
-# Openshift v3
+# Déploiement sur Openshift v3
 
-Deploiement
+[Schéma](D%C3%A9ploiement-sur-Openshift-v3/_edit#sch%C3%A9ma)
+
+[Deploiement]()
+
+[Stratégie de déploiement]()
