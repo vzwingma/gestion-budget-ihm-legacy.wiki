@@ -86,7 +86,7 @@ Dans `Application / Deployments / edit ressources limit`
 
      - core : 
           * Request : 1 CPU
-          * Limit   : 1 CPU
+          * Limit   : 2 CPU
      - RAM : 
           * Request : 1 Gib
           * Limit   : 1 Gib
