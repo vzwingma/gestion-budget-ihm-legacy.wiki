@@ -105,7 +105,9 @@ Dans `Application \ Routes` , ajouter une route :
          - Insecure Trafic : Redirect
 
 
-## Configuration du déploiement automatique
+# Configuration du déploiement automatique
+
+## Déploiement suite à la mise à jour de l'image sur DockerHub
 
 Il est possible de redéployer un nouveau conteneur, dès que l'image de base change. Pour cela, dans `Build / Images / Image Stream / <nom du stream>`, cliquer sur `edit YAML` dans le menu à droite : 
 
@@ -126,3 +128,4 @@ Dans le bloc `spec / tags / importPolicy `, ajouter `scheduled: true`
              scheduled: true
            name: <nom du tag>
 
+## Stratégie de redéploiement
