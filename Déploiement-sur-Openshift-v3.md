@@ -11,11 +11,11 @@ L'infrastructure est présenté de la manière suivante :
 
 ![](https://raw.githubusercontent.com/wiki/vzwingma/gestion-budget/img/deploiement.png)
 
-# Paramétrage du service vers les ressources externes
+## Paramétrage du service vers les ressources externes
 
 Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur d'application puisse utiliser la base de données, hébergée sur Mlab
 
-## Connexion à la BDD
+### Connexion à la BDD
 
 Dans `Applications \ Routes`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD MLab
 
@@ -46,7 +46,7 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
        - name: "mongodb"
          port: <port de la BDD Mongo>
 
-### Résultat
+#### Résultat
 
 Le résultat est le suivant : 
 
@@ -57,9 +57,9 @@ Le service est créé avec :
 - le host interne : 172.30.34.xxx
 - le port interne : <port de la BDD Mongo>
 
-# Déploiement de l'application
+## Déploiement de l'application
 
-## Instanciation du conteneur 
+### Instanciation du conteneur 
 
 Dans `Browse Catalog / Deploy Image`
 
@@ -80,7 +80,7 @@ Avec les paramètres suivants :
             * env : rec
             * app : gestion-budget
 
-## Configuration des ressources
+### Configuration des ressources
 
 Dans `Application / Deployments / edit ressources limit`
 
@@ -91,7 +91,7 @@ Dans `Application / Deployments / edit ressources limit`
           * Request : 1 Gib
           * Limit   : 1 Gib
 
-## Accès depuis l'extérieur
+### Accès depuis l'extérieur
 
 Dans `Application \ Routes` , ajouter une route : 
 
@@ -105,9 +105,9 @@ Dans `Application \ Routes` , ajouter une route :
          - Insecure Trafic : Redirect
 
 
-# Configuration du déploiement automatique
+## Configuration du déploiement automatique
 
-## Déploiement suite à la mise à jour de l'image sur DockerHub
+### Déploiement suite à la mise à jour de l'image sur DockerHub
 
 Il est possible de redéployer un nouveau conteneur, dès que l'image de base change. Pour cela, dans `Build / Images / Image Stream / <nom du stream>`, cliquer sur `edit YAML` dans le menu à droite : 
 
@@ -128,7 +128,7 @@ Dans le bloc `spec / tags / importPolicy `, ajouter `scheduled: true`
              scheduled: true
            name: <nom du tag>
 
-## Stratégie de redéploiement
+### Stratégie de redéploiement
 
 Par défaut, la stratégie de déploiement est de type [RollingStrategy](https://docs.openshift.com/online/dev_guide/deployments/deployment_strategies.html#when-to-use-a-rolling-deployment) c'est à dire qu'un nouveau pod est démarré avec la nouvelle version de l'application, avant de détruire l'ancien pod. Cela évite l'interruption de service mais demande 2 fois plus de ressources (2 pods pendant le redéploiement). 
 Dans le cadre de l'offre gratuite, les ressources sont limitées et il n'est pas possible de réaliser cette stratégie.
