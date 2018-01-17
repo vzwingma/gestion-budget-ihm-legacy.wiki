@@ -135,7 +135,7 @@ Dans le cadre de l'offre gratuite, les ressources sont limitées et il n'est pas
 
 Le choix se porte sur la stratégie [Recreate](https://docs.openshift.com/online/dev_guide/deployments/deployment_strategies.html#recreate-strategy). Dans ce mode, l'ancien pod est arrêté avant de recréer le nouveau pod. Ainsi, les ressources sont liberés pour le nouveau pod. L'inconvénient est l'interruption de service entre l'arrêt de l'ancien pod et le démarrage du nouveau.
 
-`(et en cas de crash, pas de possibilité de rollback sur le pod précédent ?)`
+En cas d'erreur lors du déploiement de la version, le nouveau pod est arrêté, et l'ancien pod est redémarré ((rollback sur le pod précédent)
 
 Dans le menu `Applications\Deployment`, sélectionner le déploiement, puis dans le menu à droite `edit YAML`
 Dans le bloc `spec`, modifier les valeurs comme ci dessous : 
