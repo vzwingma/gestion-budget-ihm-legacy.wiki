@@ -1,4 +1,4 @@
-Cette page présente les étapes permettant de créer l'application sous la plateforme [Openshift v3](https://manage.openshift.com/)
+Cette page présente les étapes permettant de déployer l'application sous la plateforme [Openshift v3](https://manage.openshift.com/)
 
 1. [Schéma](D%C3%A9ploiement-sur-Openshift-v3/_edit#sch%C3%A9ma)
 2. [Connexions aux ressources externes](D%C3%A9ploiement-sur-Openshift-v3/_edit#param%C3%A9trage-du-service-vers-les-ressources-externes)
