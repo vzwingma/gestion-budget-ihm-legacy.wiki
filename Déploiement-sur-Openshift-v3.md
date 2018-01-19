@@ -17,7 +17,7 @@ Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/
 
 ### Connexion à la BDD
 
-Dans `Applications \ Routes`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD MLab
+Dans `Applications \ Services`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD MLab
 
       kind: "Service"
       apiVersion: "v1"
