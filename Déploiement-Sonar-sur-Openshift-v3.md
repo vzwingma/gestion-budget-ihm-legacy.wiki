@@ -9,27 +9,27 @@ Cette page présente les étapes permettant de déployer Sonar sous la plateform
 
 L'infrastructure est présenté de la manière suivante : 
 
-![](https://raw.githubusercontent.com/wiki/vzwingma/gestion-budget/img/deploiement.png)
+![Architecture deploiement Sonar](https://raw.githubusercontent.com/wiki/vzwingma/gestion-budget/img/deploiement-sonar.png)
 
 ## Paramétrage du service vers les ressources externes
 
-Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur d'application puisse utiliser la base de données, hébergée sur Mlab
+Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur d'application puisse utiliser la base de données, hébergée sur ElephantSQL
 
 ### Connexion à la BDD
 
-Dans `Applications \ Services`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD MLab
+Dans `Applications \ Services`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD Elephant
 
       kind: "Service"
       apiVersion: "v1"
       metadata:
-        name: "external-mongodb-service"
+        name: "external-postgres-service"
       spec:
         ports:
           -
-            name: "mongodb"
+            name: "postgres"
             protocol: "TCP"
-            port: <port de la BDD Mongo>
-            targetPort: <port de la BDD Mongo>
+            port: <port de la BDD Postgres>
+            targetPort: <port de la BDD Postgres>
             nodePort: 0
       selector: {} 
 
@@ -38,24 +38,24 @@ puis ajouter un service de type "Endpoint" pour accéder à la BDD
      kind: "Endpoints"
      apiVersion: "v1"
      metadata:
-       name: "external-mongodb-service"
+       name: "external-postgres-service"
      subsets: 
      - addresses:
-       - ip: "54.73.41.8x" << Adresse IP de xxxxxx.mlab.com
+       - ip: "34.207.219.xxx" << Adresse IP de xxxxxx.elephantsql.com
        ports:
-       - name: "mongodb"
-         port: <port de la BDD Mongo>
+       - name: "postgres"
+         port: <port de la BDD Postgres>
 
 #### Résultat
 
 Le résultat est le suivant : 
 
-![external Service](https://github.com/vzwingma/gestion-budget/wiki/img/externalService.PNG)
+![external Service Pg](https://github.com/vzwingma/gestion-budget/wiki/img/externalService-Pg.PNG)
 
 Le service est créé avec : 
 
-- le host interne : 172.30.34.xxx
-- le port interne : <port de la BDD Mongo>
+- le host interne : 172.30.181.xxx
+- le port interne : <port de la BDD Postgres>
 
 ## Déploiement de l'application
 
