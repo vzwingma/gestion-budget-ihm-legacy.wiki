@@ -63,7 +63,7 @@ Le service est créé avec :
 
 Dans `Browse Catalog / Deploy Image`
 
-   Image Name : [openshiftdemos/sonarqube:6.7](https://hub.docker.com/r/openshiftdemos/sonarqube/)
+   Image Name : [openshiftdemos/sonarqube:6.5](https://hub.docker.com/r/openshiftdemos/sonarqube/)
 
 Avec les paramètres suivants : 
 
