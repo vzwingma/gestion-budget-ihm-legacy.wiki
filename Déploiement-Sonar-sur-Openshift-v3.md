@@ -1,9 +1,9 @@
 Cette page présente les étapes permettant de déployer Sonar sous la plateforme [Openshift v3](https://manage.openshift.com/)
 
-1. [Schéma](D%C3%A9ploiement-sur-Openshift-v3/_edit#sch%C3%A9ma)
-2. [Connexions aux ressources externes](D%C3%A9ploiement-sur-Openshift-v3/_edit#param%C3%A9trage-du-service-vers-les-ressources-externes)
-3. [Déploiement de l'application](D%C3%A9ploiement-sur-Openshift-v3#d%C3%A9ploiement-de-lapplication)
-4. [Déploiement automatique](D%C3%A9ploiement-sur-Openshift-v3#configuration-du-d%C3%A9ploiement-automatique)
+1. [Schéma](D%C3%A9ploiement-Sonar-sur-Openshift-v3#sch%C3%A9ma)
+2. [Connexions aux ressources externes](D%C3%A9ploiement-Sonar-sur-Openshift-v3#param%C3%A9trage-du-service-vers-les-ressources-externes)
+3. [Déploiement de l'application](D%C3%A9ploiement-Sonar-sur-Openshift-v3#d%C3%A9ploiement-de-lapplication)
+4. [Déploiement automatique](D%C3%A9ploiement-Sonar-sur-Openshift-v3#configuration-du-d%C3%A9ploiement-automatique)
 
 ## Schéma
 
@@ -63,18 +63,20 @@ Le service est créé avec :
 
 Dans `Browse Catalog / Deploy Image`
 
-     Image Name : [vzwingmann/gestion_budget:tag](https://hub.docker.com/r/vzwingmann/gestion_budget/)
+   Image Name : [sonarqube](https://hub.docker.com/_/sonarqube/)
 
 Avec les paramètres suivants : 
 
      - name : Nom de l'application
 
      - environnement variables : 
-            * MONGODB_CONFIG_DB = <nom de la BDD>
-            * MONGODB_CONFIG_HOST = 172.30.34.xxx << IP du cluster défini dans le service external-mongodb-service
-            * MONGODB_CONFIG_PORT = <port de la BDD Mongo>
-            * MONGODB_CONFIG_USERNAME = <login de la BDD>
-            * MONGODB_CONFIG_PWD = <mot de passe de la BDD>
+            * SONARQUBE_JDBC_URL = jdbc:postgresql://<IPCluster>:<Port Postgres>/<NomBDD>
+                     avec 
+                     * <IPCluster> = 172.30.181.xxx << IP du cluster défini dans le service external-postgres-service
+                     * <Port Postgres> = Port de la BDD Postgres
+                     * <NomBDD> = Nom de la base de données ElephantSQL
+            * SONARQUBE_JDBC_USERNAME = <login de la BDD>
+            * SONARQUBE_JDBC_PASSWORD = <mot de passe de la BDD>
 
      - labels : 
             * env : rec
@@ -97,38 +99,15 @@ Dans `Application \ Routes` , ajouter une route :
 
      - hostname : <laisser vide>
      - Path : /
-     - Service : <sélectionner le service rec>
-     - Target port : 8080 -> 8080
+     - Service : <sélectionner le service sonarqube>
+     - Target port : 9000 -> 9000
      - Security : 
          - Secure route : oui
          - TLS Termination : Edge
          - Insecure Trafic : Redirect
 
 
-## Configuration du déploiement automatique
-
-### Déploiement suite à la mise à jour de l'image sur DockerHub
-
-Il est possible de redéployer un nouveau conteneur, dès que l'image de base change. Pour cela, dans `Build / Images / Image Stream / <nom du stream>`, cliquer sur `edit YAML` dans le menu à droite : 
-
-Dans le bloc `spec / tags / importPolicy `, ajouter `scheduled: true` 
-
-     spec:
-       lookupPolicy:
-         local: false
-       tags:
-         - annotations:
-             openshift.io/generated-by: OpenShiftWebConsole
-             openshift.io/imported-from: '<nom de l'image sur Openshift>'
-           from:
-             kind: DockerImage
-             name: '<nom de l'image sur DockerHub>'
-           generation: 4
-           importPolicy:
-             scheduled: true
-           name: <nom du tag>
-
-### Stratégie de redéploiement
+## Configuration du redéploiement du conteneur
 
 Par défaut, la stratégie de déploiement est de type [RollingStrategy](https://docs.openshift.com/online/dev_guide/deployments/deployment_strategies.html#when-to-use-a-rolling-deployment) c'est à dire qu'un nouveau pod est démarré avec la nouvelle version de l'application, avant de détruire l'ancien pod. Cela évite l'interruption de service mais demande 2 fois plus de ressources (2 pods pendant le redéploiement). 
 Dans le cadre de l'offre gratuite, les ressources sont limitées et il n'est pas possible de réaliser cette stratégie.
