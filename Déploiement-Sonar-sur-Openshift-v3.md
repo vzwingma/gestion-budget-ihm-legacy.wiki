@@ -44,6 +44,14 @@ Avec les paramètres suivants :
      - storage : 
             * storage : <nom du stockage créé>
             * mount path : /opt/sonarqube/data
+            * subpath : data
+
+     - storage : 
+            * storage : <nom du stockage créé>
+            * mount path : /opt/sonarqube/extensions
+            * subpath : extensions
+
+
 
 ### Configuration des ressources
 
