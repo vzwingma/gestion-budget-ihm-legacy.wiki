@@ -1,7 +1,7 @@
 Cette page présente les étapes permettant de déployer Sonar sous la plateforme [Openshift v3](https://manage.openshift.com/)
 
 1. [Schéma](D%C3%A9ploiement-Sonar-sur-Openshift-v3#sch%C3%A9ma)
-2. [Connexions aux ressources externes](D%C3%A9ploiement-Sonar-sur-Openshift-v3#param%C3%A9trage-du-service-vers-les-ressources-externes)
+2. [Paramétrage du stockage](D%C3%A9ploiement-Sonar-sur-Openshift-v3#param%C3%A9trage-de-lespace-de-stockage)
 3. [Déploiement de l'application](D%C3%A9ploiement-Sonar-sur-Openshift-v3#d%C3%A9ploiement-de-lapplication)
 4. [Déploiement automatique](D%C3%A9ploiement-Sonar-sur-Openshift-v3#configuration-du-red%C3%A9ploiement-du-conteneur)
 
