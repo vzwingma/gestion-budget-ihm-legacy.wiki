@@ -11,51 +11,16 @@ L'infrastructure est présenté de la manière suivante :
 
 ![Architecture deploiement Sonar](https://raw.githubusercontent.com/wiki/vzwingma/gestion-budget/img/deploiement-sonar.png)
 
-## Paramétrage du service vers les ressources externes
+## Paramétrage de l'espace de stockage
 
-Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur d'application puisse utiliser la base de données, hébergée sur ElephantSQL
+La base de données h2 utilisée en interne de `Sonarqube` enregistre ses données dans le répertoire `/opt/sonarqube/data`
+Il s'agit de créer un espace de stockage, extérieur au conteneur, monté sur ce répertoire.
 
-### Connexion à la BDD
+Dans `Storage \ Create storage`, créer un nouvel espace de stockage
 
-Dans `Applications \ Services`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD Elephant
-
-      kind: "Service"
-      apiVersion: "v1"
-      metadata:
-        name: "external-postgres-service"
-      spec:
-        ports:
-          -
-            name: "postgres"
-            protocol: "TCP"
-            port: <port de la BDD Postgres>
-            targetPort: <port de la BDD Postgres>
-            nodePort: 0
-      selector: {} 
-
-puis ajouter un service de type "Endpoint" pour accéder à la BDD
-
-     kind: "Endpoints"
-     apiVersion: "v1"
-     metadata:
-       name: "external-postgres-service"
-     subsets: 
-     - addresses:
-       - ip: "34.207.219.xxx" << Adresse IP de xxxxxx.elephantsql.com
-       ports:
-       - name: "postgres"
-         port: <port de la BDD Postgres>
-
-#### Résultat
-
-Le résultat est le suivant : 
-
-![external Service Pg](https://github.com/vzwingma/gestion-budget/wiki/img/externalService-Pg.PNG)
-
-Le service est créé avec : 
-
-- le host interne : 172.30.181.xxx
-- le port interne : <port de la BDD Postgres>
+      storage class : ebs
+      Capacity : 1 GiB
+      Access mode : RWO
 
 ## Déploiement de l'application
 
@@ -70,17 +35,15 @@ Avec les paramètres suivants :
      - name : Nom de l'application
 
      - environnement variables : 
-            * SONARQUBE_JDBC_URL = jdbc:postgresql://<IPCluster>:<Port Postgres>/<NomBDD>
-                     avec 
-                     * <IPCluster> = 172.30.181.xxx << IP du cluster défini dans le service external-postgres-service
-                     * <Port Postgres> = Port de la BDD Postgres
-                     * <NomBDD> = Nom de la base de données ElephantSQL
-            * SONARQUBE_JDBC_USERNAME = <login de la BDD>
-            * SONARQUBE_JDBC_PASSWORD = <mot de passe de la BDD>
+            * aucune
 
      - labels : 
             * env : rec
             * app : gestion-budget
+
+     - storage : 
+            * storage : <nom du stockage créé>
+            * mount path : /opt/sonarqube/data
 
 ### Configuration des ressources
 
