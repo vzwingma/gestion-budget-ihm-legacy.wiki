@@ -64,26 +64,34 @@ Le service est créé avec :
 
 ## Déploiement de l'application
 
+### Création de la configuration
+
+Dans `Resources / Config Map ` -> ` create a Config Map `
+
+Avec les paramètres suivants : 
+
+     - name : budget-services-config
+
+     - key = value : 
+            * SERVICE_CONFIG_URL = <url vers le module Services Budget>
+
 ### Instanciation du conteneur 
 
 Dans `Browse Catalog / Deploy Image`
 
- Image Name : [vzwingmann/gestion_budget:tag](https://hub.docker.com/r/vzwingmann/gestion_budget/)
+ Image Name : [vzwingmann/gestion_budget_ihm:tag](https://hub.docker.com/r/vzwingmann/gestion_budget_ihm/)
 
 Avec les paramètres suivants : 
 
      - name : Nom de l'application
 
-     - environnement variables : 
-            * MONGODB_CONFIG_DB = <nom de la BDD>
-            * MONGODB_CONFIG_HOST = 172.30.34.xxx << IP du cluster défini dans le service external-mongodb-service
-            * MONGODB_CONFIG_PORT = <port de la BDD Mongo>
-            * MONGODB_CONFIG_USERNAME = <login de la BDD>
-            * MONGODB_CONFIG_PWD = <mot de passe de la BDD>
+     - environnement From : 
+            * Config Map/Secret : budget-services-config
 
      - labels : 
             * env : rec
             * app : gestion-budget
+            * modules : ihm
 
 ### Configuration des ressources
 
