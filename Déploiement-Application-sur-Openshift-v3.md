@@ -70,10 +70,10 @@ Dans `Resources / Config Map ` -> ` create a Config Map `
 
 Avec les paramètres suivants : 
 
-     - name : budget-services-config
+     - name : ihm-config-map
 
      - key = value : 
-            * SERVICE_CONFIG_URL = <url vers le module Services Budget>
+            * APP_CONFIG_URL_SERVICE = <url vers le module Services Budget>
 
 ### Instanciation du conteneur 
 
@@ -86,7 +86,7 @@ Avec les paramètres suivants :
      - name : Nom de l'application
 
      - environnement From : 
-            * Config Map/Secret : budget-services-config
+            * Config Map/Secret : ihm-config-map
 
      - labels : 
             * env : rec
@@ -97,12 +97,8 @@ Avec les paramètres suivants :
 
 Dans `Application / Deployments / edit ressources limit`
 
-     - core : 
-          * Request : 1 CPU
-          * Limit   : 2 CPU
-     - RAM : 
-          * Request : 1 Gib
-          * Limit   : 1 Gib
+     - Memory : 
+            * Limit   : 1 Gib
 
 ### Accès depuis l'extérieur
 
