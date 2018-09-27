@@ -18,38 +18,38 @@ L'infrastructure est déployée de la manière suivante :
 
 ## Paramétrage du service vers les ressources externes
 
-Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur d'application puisse utiliser la base de données, hébergée sur Mlab
+Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur d'application puisse utiliser les services sur l'autre conteneur
 
 ### Connexion à la BDD
 
-Dans `Applications \ Services`, créer un nouveau service du type "Service" qui pointe vers le port de la BDD MLab
+Dans `Applications \ Services`, créer un nouveau service du type "Service" qui pointe vers les API du module Services
 
       kind: "Service"
       apiVersion: "v1"
       metadata:
-        name: "external-mongodb-service"
+        name: "external-budget-services"
       spec:
         ports:
           -
-            name: "mongodb"
+            name: "services"
             protocol: "TCP"
-            port: <port de la BDD Mongo>
-            targetPort: <port de la BDD Mongo>
+            port: 443
+            targetPort: 443
             nodePort: 0
       selector: {} 
 
-puis ajouter un service de type "Endpoint" pour accéder à la BDD
+puis ajouter un service de type "Endpoint" pour accéder aux services
 
      kind: "Endpoints"
      apiVersion: "v1"
      metadata:
-       name: "external-mongodb-service"
+       name: "external-budget-services"
      subsets: 
      - addresses:
-       - ip: "54.73.41.8x" << Adresse IP de xxxxxx.mlab.com
+       - ip: "54.73.41.8x" << Adresse IP de https://api-budget-services-xxxxx.openshiftapps.com/
        ports:
-       - name: "mongodb"
-         port: <port de la BDD Mongo>
+       - name: "services"
+         port: 443
 
 #### Résultat
 
