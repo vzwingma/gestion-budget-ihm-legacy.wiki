@@ -20,25 +20,9 @@ L'infrastructure est déployée de la manière suivante :
 
 Il s'agit de créer un [service/Endpoint](https://docs.openshift.com/enterprise/3.0/dev_guide/integrating_external_services.html) dans Openshift qui servira de passerelle pour que le serveur d'application puisse utiliser les services sur l'autre conteneur
 
-### Connexion à la BDD
+### Connexion aux API du module [Services](https://github.com/vzwingma/gestion-budget-services/wiki/D%C3%A9ploiement-Application-sur-Openshift-v3)
 
 Dans `Applications \ Services`, créer un nouveau service du type "Service" qui pointe vers les API du module Services
-
-      kind: "Service"
-      apiVersion: "v1"
-      metadata:
-        name: "external-budget-services"
-      spec:
-        ports:
-          -
-            name: "services"
-            protocol: "TCP"
-            port: 443
-            targetPort: 443
-            nodePort: 0
-      selector: {} 
-
-ou
 
       apiVersion: v1
       kind: Service
@@ -46,22 +30,10 @@ ou
         name: external-budget-services
         namespace: budget-rec
       spec:
-        externalName: api-budget-services-rec.1d35.starter-us-east-1.openshiftapps.com
+        externalName: `url de l'application Services`.starter-us-east-1.openshiftapps.com
         sessionAffinity: None
         type: ExternalName
       
-puis ajouter un service de type "Endpoint" pour accéder aux services
-
-     kind: "Endpoints"
-     apiVersion: "v1"
-     metadata:
-       name: "external-budget-services"
-     subsets: 
-     - addresses:
-       - ip: "54.73.41.8x" << Adresse IP de https://api-budget-services-xxxxx.openshiftapps.com/
-       ports:
-       - name: "services"
-         port: 443
 
 #### Résultat
 
@@ -71,8 +43,8 @@ Le résultat est le suivant :
 
 Le service est créé avec : 
 
-- le host interne : 172.30.34.xxx
-- le port interne : <port de la BDD Mongo>
+- le host interne : external-budget-services.budget-rec.svc
+
 
 ## Déploiement de l'application
 
@@ -85,7 +57,7 @@ Avec les paramètres suivants :
      - name : ihm-config-map
 
      - key = value : 
-            * APP_CONFIG_URL_SERVICE = <url vers le module Services Budget>
+            * APP_CONFIG_URL_SERVICE = https://external-budget-services.budget-rec.svc/services
 
 ### Instanciation du conteneur 
 
