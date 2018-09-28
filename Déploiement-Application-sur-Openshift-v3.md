@@ -38,6 +38,18 @@ Dans `Applications \ Services`, créer un nouveau service du type "Service" qui 
             nodePort: 0
       selector: {} 
 
+ou
+
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: external-budget-services
+        namespace: budget-rec
+      spec:
+        externalName: api-budget-services-rec.1d35.starter-us-east-1.openshiftapps.com
+        sessionAffinity: None
+        type: ExternalName
+      
 puis ajouter un service de type "Endpoint" pour accéder aux services
 
      kind: "Endpoints"
