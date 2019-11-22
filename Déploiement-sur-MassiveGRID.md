@@ -29,12 +29,14 @@ L'infrastructure est déployée de la manière suivante :
 
 ### Création de la configuration
 
-La configuration associée au conteneur (variables d'environnement) est décrite sous forme de variables d'environnement associées au conteneur Docker
+La configuration est décrite sous forme de variables d'environnement associées au conteneur Docker
 
             * APP_CONFIG_URL_PARAMS       = http://apiparams:8080
             * APP_CONFIG_URL_OPERATIONS   = http://apioperations:8080
             * APP_CONFIG_URL_COMPTES      = http://apicomptes:8080
             * APP_CONFIG_URL_UTILISATEURS = http://apiutilisateurs:8080	
+
+les hosts `apiparams`, `apioperations`, `apicomptes` et `apiutilisateurs` sont des docker-links associés aux conteneurs des micro services
 
 ### Instanciation du conteneur 
 
