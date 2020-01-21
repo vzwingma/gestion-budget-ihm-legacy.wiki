@@ -17,9 +17,9 @@ L'infrastructure est déployée de la manière suivante :
 - L'utilisateur se connecte via Internet au module [IHM](https://github.com/vzwingma/gestion-budget-ihm) par sa route exposée sur Internet
 - Le module IHM, utilise un links docker pour accéder aux microservices [Services](https://github.com/vzwingma/gestion-budget-service) qui exposent l'ensemble des API nécessaires aux traitements métier.
 - Les microServices exposent les API nécessaires au module IHM. Ils sont connectés à leur base de données Mongo pour persister les données dont ils sont reponsables
-     - `Paramétrages` : Gères les paramètres de l'application
-     - `Comptes` : Gèrent les comptes bancaires
-     - `Opérations` : Gèrent les opérations, mois par mois pour chacun des comptes de chacun des utilisateurs
+     - `Paramétrages` : Gèrent les paramètres de l'application
+     - `Comptes`      : Gèrent les comptes bancaires
+     - `Opérations`   : Gèrent les opérations, mois par mois pour chacun des comptes de chacun des utilisateurs
      - `Utilisateurs` : Gère les utilisateurs de l'application
 
 - La base de données Mongo est exposée par le service SaaS [Atlas](https://cloud.mongodb.com/)
@@ -31,12 +31,20 @@ L'infrastructure est déployée de la manière suivante :
 
 La configuration est décrite sous forme de variables d'environnement associées au conteneur Docker
 
+#### Appels WS 
+
             * APP_CONFIG_URL_PARAMS       = http://apiparams:8080
             * APP_CONFIG_URL_OPERATIONS   = http://apioperations:8080
             * APP_CONFIG_URL_COMPTES      = http://apicomptes:8080
             * APP_CONFIG_URL_UTILISATEURS = http://apiutilisateurs:8080	
 
-les hosts `apiparams`, `apioperations`, `apicomptes` et `apiutilisateurs` sont des docker-links associés aux conteneurs des micro services
+> les hosts `apiparams`, `apioperations`, `apicomptes` et `apiutilisateurs` sont des docker-links associés aux conteneurs des micro services
+
+#### Token JWT 
+
+            * SECURITY_JWT_SECRET = <Secret>
+
+> Le secret permet de signer et de valider les échanges HTTPS authentifiés entre les microservices et avec le module IHM
 
 ### Instanciation du conteneur 
 
